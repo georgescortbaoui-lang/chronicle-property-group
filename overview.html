@@ -535,7 +535,7 @@ html,body{overflow-x:clip}
         <a href="#storm">Storm season</a><a href="#arrival">Arrival &amp; departure</a><a href="#vendor">Vendor access</a><a href="#claims">Claim support</a></div>
       <div><h4>Chronicle Aerial</h4>
         <a href="#aerial">Overview</a><a href="#real-estate">Real estate media</a><a href="#construction">Construction progress</a>
-        <a href="#mapping">Mapping</a><a href="#thermal">Thermal</a><a href="#film">Film &amp; media</a></div>
+        <a href="#thermal">Roofs &amp; storm records</a><a href="#film">Film &amp; media</a></div>
       <div><h4>Company</h4>
         <a href="#pricing">Pricing</a><a href="#record">The record</a><a href="sample-portal.html" target="_blank" rel="noopener">Client portal</a><a href="#how-it-works">How we work</a><a href="#work">Work</a>
         <a href="#safety">Safety &amp; standards</a><a href="#faq">Questions</a><a href="#about">About</a><a href="#legal">Important</a></div>
@@ -637,10 +637,10 @@ function subnav(items, on){
 var CARE_SERVICES = [["baseline", "Your Property Chronicle", "An organized property record built progressively during membership, without a separate standard upfront record fee.", "file", "Included in membership"], ["recurring", "Chronicle memberships", "Property-specific weekly or every-14-days walkthroughs, reports and a growing property record.", "eye", "From $189/mo"], ["storm", "Storm attendance", "Separately scoped light preparation or ground-level observations, subject to safe access and capacity.", "storm", "From $125"], ["arrival", "Arrival & departure", "Agreed readiness or departure tasks using one public attendance-and-time tariff.", "key", "From $125"], ["vendor", "Vendor access", "Access, attendance and a standard record. One continuous visit uses one clock.", "clock", "From $85"], ["claims", "Records & coordination", "Published records and separately agreed documentation or coordination; not claim negotiation or expert assessment.", "file", "Time-based quote"]];
 var AERIAL_SERVICES = [
   ["real-estate","Real estate","Aerial photos and video for listings, estates, waterfront homes and lots.","house","From $175"],
-  ["construction","Construction progress","Progress visits from the same flight path each time, with a short note by an architect-project manager.","crane","From $375 a visit"],
-  ["thermal","Roofs and thermal","Visual roof surveys, thermal roof scans and a dated record after a named storm.","thermal","From $195"],
-  ["communities","Communities and HOAs","Showcase photography and video, and condition records for boards.","map","From $895"],
-  ["film","Film, media and surveyors","A pilot and drone on set by the hour or day, and data capture for licensed surveyors.","camera","From $250 an hour"]
+  ["construction","Construction progress","Individual progress visits from the same flight path each time, with a short visual progress note.","crane","From $450 a visit"],
+  ["thermal","Roofs and storm records","Visual roof photos and a dated record after a named storm.","thermal","From $195"],
+  ["communities","Communities and HOAs","Showcase photography and video for the community\u2019s own channels.","map","From $895"],
+  ["film","Film and media","A pilot and drone on set by the hour or day.","camera","From $250 an hour"]
 ];
 /* George 13 Dec 2026: the approved Chronicle Aerial price menu (aerial-2026-12-v1, approved 12 Dec), the same prices as Chronicle OS */
 var AERIAL_MENU = {
@@ -648,24 +648,21 @@ var AERIAL_MENU = {
     ["Aerial Essentials","15 edited aerial photos, including the nearest beach, water or amenity","Next business day","$175"],
     ["Aerial Photo + Video","20 edited aerial photos, a 60 to 90 second edited aerial video, MLS and branded versions","2 business days","$395"],
     ["Estate and Waterfront Signature","30 edited aerial photos, a 2 minute cinematic video, twilight aerials and 1 vertical social reel","3 business days","$750"],
-    ["Lot and Land","10 edited aerial photos with an approximate lot outline, marked \u201cnot a survey\u201d","Next business day","$195"]]},
-  "construction": {title:"Construction progress", lead:"A visual record of the site, visit by visit, flown from the same path each time so one visit compares with the last.", rows:[
-    ["Progress Visit","A visual orthomosaic (not survey grade), 20 oblique photos, a 60 second flyover and a one page progress note by an architect-project manager","3 business days","$450 up to 10 acres; $650 for 10 to 40 acres"],
-    ["Monthly Progress Plan","One Progress Visit a month, the same flight path each time, with a before and after comparison; 6 month minimum","3 business days","$375 a month up to 10 acres; $550 for 10 to 40 acres"],
-    ["Project Film","A 2 to 3 minute film from groundbreaking to completion","5 business days after the last visit","$650 with a plan; $1,200 alone"]],
+    ["Lot and Land","10 edited aerial photographs for visual reference; no boundary or measurement services","Next business day","$195"]]},
+  "construction": {title:"Construction progress", lead:"A visual record of the site, visit by visit, flown from the same path each time so one visit compares with the last. Each visit is quoted and accepted on its own.", rows:[
+    ["Progress Visit","20 oblique photos, a 60 second flyover and a one page visual progress note","3 business days","$450 up to 10 acres; $650 for 10 to 40 acres"],
+    ["Project Film","A 2 to 3 minute film from groundbreaking to completion","5 business days after the last visit","$1,200"]],
     note:"Sites over 40 acres are quoted."},
-  "thermal": {title:"Roofs and thermal", lead:"Roof photographs from every side, thermal scans flown at the right time of day, and a dated record after a storm.", rows:[
+  "thermal": {title:"Roofs and storm records", lead:"Roof photographs from every side, and a dated record after a storm.", rows:[
     ["Roof Aerial Survey","Visual roof photos from all sides, close-ups of flagged areas and a short photo report","2 business days","$249"],
-    ["Thermal Roof Scan","A thermal and visual flight and an annotated report of findings","3 business days","$495 up to 4,000 sq. ft. of roof; commercial and condo roofs from $950"],
     ["Storm Record","After a named storm: roof and exterior aerial photos with the date and location, for the owner\u2019s insurance file","2 business days","$195; $149 for Chronicle Home Watch members"]],
-    note:"A thermal scan reports findings for follow-up by the right licensed trade. It is not a home inspection or a diagnosis."},
-  "communities": {title:"Communities and HOAs", lead:"Photography and video of the community for its own channels, and a condition record the board can compare year to year.", rows:[
-    ["Community Showcase","30 aerial photos of entrances, amenities, lakes and preserves, a 2 minute video, and a licence for the community\u2019s own website and newsletters","5 business days","$895"],
-    ["Board Condition Record","Roofs, common areas, lakes and preserve edges photographed and mapped, with condition notes for the board","5 business days","From $1,250 a survey; $995 a visit on a quarterly plan"]]},
-  "film": {title:"Film, media and surveyors", lead:"A pilot and drone for your production, and mapping flights flown to a licensed surveyor\u2019s plan.", rows:[
-    ["Media Flight","A pilot and drone on set and raw 4K footage, with a 2 hour minimum","Footage the same day","$250 an hour; half day (4 hours) $850; full day (8 hours) $1,450"],
-    ["Data Capture for Surveyors","An RTK mapping flight to the surveyor\u2019s plan, with the raw images and flight logs; the licensed surveyor processes and signs","1 business day","$650 up to 25 acres, then $12 an acre"]],
-    note:"Chronicle does not provide surveying or mapping services. Measurements, volumes and elevations are produced and signed by the Florida-licensed surveyor."}
+    note:"Roof photos are visual only. They are not a home inspection, a diagnosis or an insurance assessment."},
+  "communities": {title:"Communities and HOAs", lead:"Photography and video of the community for its own channels.", rows:[
+    ["Community Showcase","30 aerial photos of entrances, amenities, lakes and preserves, a 2 minute video, and a licence for the channels named in your quotation, such as the community\u2019s own website and newsletters","5 business days","$895"]],
+    note:"Residents keep their own rights in their homes and likeness. The licence covers the community\u2019s named channels only."},
+  "film": {title:"Film and media", lead:"A pilot and drone for your production.", rows:[
+    ["Media Flight","A pilot and drone on set and raw 4K footage, with a 2 hour minimum","Footage the same day","$250 an hour; half day (4 hours) $850; full day (8 hours) $1,450"]],
+    note:"Chronicle does not provide surveying, mapping or measurement services."}
 };
 var AERIAL_ADDONS = [["Twilight flight (after sunset)","$125"],["Vertical social reel (30 to 45 seconds)","$95"],["Same-day delivery (photos only)","$75"],["Extra editing beyond the package","$95 an hour"],["Raw, unedited files (included in a Media Flight)","$75 a job"],["A second property on the same trip","30% off the second package"],["Lee County travel","$50; beyond Collier and Lee, quoted"]];
 var READINGS = [["Interior temperature","77–80 °F"],["Interior humidity","45–60 %"],["Attic temperature","Ambient +20–40 °F"],["Refrigerator / freezer","Below 40 / below 0 °F"],["Pool water level","Mid-skimmer"],["Pool filter pressure","Baseline ±5 psi"],["Water meter, all fixtures closed","No movement at all"],["Generator run hours","Rising on schedule"],["Propane or fuel level","Above 30 %"],["Device battery levels","Above 20 %"],["Softener salt level","Above one third"]];
@@ -759,14 +756,14 @@ function aerialSteps(){
   return steps([
     ['Ask for a quote','Tell us the property or site and what you need. We reply within one business day.'],
     ['A written quotation','The package, the price and the delivery time, sent as a link you can open on any device.'],
-    ['Accept online','You accept the agreement and confirm, in writing, that you own the property or that its owner authorized you, and that we may fly over it and photograph and film it. The quotation shows any deposit due.'],
-    ['Flight and delivery','We fly when the weather and airspace allow, and deliver to your private online gallery.']
-  ]);
+    ['Accept online','Accept the quotation and agreement online and provide required property, access and imaging permissions. Any deposit is shown in the quotation. We verify operational clearances before flight.'],
+    ['Flight and delivery','Subject to required permissions, insurance, weather and airspace, we conduct the agreed flight and deliver through your private gallery.']
+  ]) + '<p class="pnote">We are currently accepting enquiries only. Online acceptance opens once our launch checks are complete.</p>';
 }
 function aerialPrecise(){
-  return '<div class="callout"><p>Every flight is flown under the FAA\u2019s Part 107 rules, with airspace authorization where it is required. A flight that weather or airspace prevents is moved at no charge.</p>'
-    + '<p>Orthomosaics and lot outlines are visual, not surveys. Thermal scans report findings for follow-up by the right licensed trade; they are not home inspections. Chronicle does not provide surveying or mapping services.</p>'
-    + '<p>We fly only with the written permission of the property owner, or of someone the owner authorized, and we keep away from neighbouring yards.</p></div>';
+  return '<div class="callout"><p>Flights are conducted under applicable FAA rules, including Part 107 and required authorizations. Weather or airspace restrictions may require no-charge rescheduling or cancellation under the agreement.</p>'
+    + '<p>Aerial photos are a visual reference, not a survey. Chronicle does not provide boundary, measurement, mapping or inspection services.</p>'
+    + '<p>We require written owner authorization or verified delegation and any other required site and privacy permissions. Owner authorization is separate from FAA clearance. We plan capture to minimize incidental imaging of neighboring properties and protect privacy.</p></div>';
 }
 P.aerial = function(){
   // George 13 Dec 2026: Chronicle Aerial live with the approved price menu (was "coming soon" since 14 Nov)
@@ -775,7 +772,7 @@ P.aerial = function(){
   + band('', head('What we fly','Five kinds of work') + linkcards(AERIAL_SERVICES))
   + band('band-gold', head('How it works','From request to delivery') + aerialSteps())
   + band('', head('Add-ons','Extras on any package') + tbl(['Add-on','Price'], AERIAL_ADDONS, [1])
-      + '<p class="pnote">Prices are for Collier County and include editing and digital delivery. Florida sales tax is added where it applies. A cancellation less than 24 hours before the flight costs 50% of the package.</p>')
+      + '<p class="pnote">Prices are for Collier County and include editing and digital delivery. Applicable taxes and any travel or authorized expenses are itemized in your quotation.</p><p class="pnote">No automatic cancellation penalty applies. Any amount due for canceled work is limited to the documented costs or completed milestones allowed by your accepted quotation and agreement. Unearned payments are refunded in accordance with the agreement.</p>')
   + band('band-gold', head('Worth being precise about','What this is not') + aerialPrecise())
   + cta('Ask for a quote','Tell us the property or site and what you need. A written quotation with a fixed price within one business day.',[['Request a quote','#quote'],['See the prices','#real-estate']]);
 };
@@ -785,7 +782,7 @@ function aerialGroup(id){
     return phead('Chronicle Aerial', g.title, g.lead, subnav(AERIAL_NAV, id))
     + band('', head('Packages','What each one includes') + tbl(['Package','What is included','Delivery','Price'], g.rows, [3])
         + (g.note ? '<p class="pnote">'+g.note+'</p>' : '')
-        + '<p class="pnote">Prices are for Collier County and include editing and digital delivery. Florida sales tax is added where it applies. <a href="#aerial">Add-ons and terms</a></p>')
+        + '<p class="pnote">Prices are for Collier County and include editing and digital delivery. Applicable taxes and any travel or authorized expenses are itemized in your quotation. <a href="#aerial">Add-ons and terms</a></p>')
     + band('band-gold', head('How it works','From request to delivery') + aerialSteps())
     + cta('Ask for a quote','Tell us the property or site and what you need. A written quotation with a fixed price within one business day.',[['Request a quote','#quote'],['All aerial work','#aerial']]);
   };
@@ -804,7 +801,7 @@ P.pricing = function(){
   + band('band-gold',head('Additional assistance','One public attendance-and-time tariff')+tbl(['Crew / work','Minimum attendance','Additional time'],[['Ordinary, one representative','$85 includes 30 minutes','$80/hour; $20 per 15 minutes'],['Defined practical support','$105 includes 30 minutes','$100/hour; $25 per 15 minutes'],['Two-person ordinary crew','$225 includes 60 minutes for both','$160/hour for whole crew'],['Remote coordination','$15 includes 15 minutes','$60/hour; 15-minute units']])+ '<p class="pnote">Multiple tasks share one clock. Accepted unscheduled same-day daytime attendance adds $50; accepted after-hours attendance is 1.5 times the tariff, without stacking that fee. Purchases, tax and pre-agreed exceptional costs are additional.</p><div class="btnrow"><a class="btn solid" href="index.html#assistance">Explore assistance and estimate the price</a></div>')
   + band('', head('One-time home watch visit','One visit, no membership')+tbl(['Property','Size','One visit'],[['Condo','Up to 1,500 sq. ft.','$119'],['Condo+','1,501–2,500 sq. ft.','$139'],['Residence','Up to 3,000 sq. ft.','$159'],['Residence+','3,001–4,500 sq. ft.','$189'],['Estate','4,501–6,500 sq. ft.','From $259'],['Estate+','6,501–9,000 sq. ft.','From $319']],[2])+'<p class="pnote">Our standard walkthrough and published report for a single date. Book at least 24 hours ahead; paid when you book.</p>')
 
-  + band('band-gold', head('Chronicle Aerial','Packages from $175') + tbl(['Work','From'], AERIAL_SERVICES.map(function(a){ return ['<a href="#'+a[0]+'">'+a[1]+'</a>', a[4].replace(/^From /,'')]; }), [1]) + '<p class="pnote">Collier County prices, editing and digital delivery included; Florida sales tax added where it applies.</p>')
+  + band('band-gold', head('Chronicle Aerial','Packages from $175') + tbl(['Work','From'], AERIAL_SERVICES.map(function(a){ return ['<a href="#'+a[0]+'">'+a[1]+'</a>', a[4].replace(/^From /,'')]; }), [1]) + '<p class="pnote">Collier County prices, editing and digital delivery included. Applicable taxes and any travel or authorized expenses are itemized in your quotation.</p>')
   + cta('Agree the work before it begins','The scope, crew, service dates and price are confirmed in writing. No automatic member, annual-prepayment or introductory discounts.',[['Home watch and assistance','index.html'],['Request a proposal','#quote']]);
 };
 
@@ -902,9 +899,9 @@ P.faq = function(){
     ['Can you repair or diagnose systems?','Technical assessments, repairs and hazardous work require appropriately qualified providers and a separate scope.']
   ]))
   + band('band-gold', head('Chronicle Aerial','') + faq([
-      ['How do I book a flight?','Ask for a quote. We send a written quotation with the package, the price and the delivery time, and you accept it online.'],
-      ['Do you need the owner\u2019s permission?','Yes. Before every flight, the owner, or someone the owner authorized, confirms in writing that we may fly over the property and photograph and film it.'],
-      ['Can you measure volumes or elevations?','No. Chronicle does not provide surveying or mapping services. We fly data capture for Florida-licensed surveyors, who process and sign the results.'],
+      ['How do I book a flight?','Ask for a quote. We send a written quotation with the package, the price and the delivery time. We are currently accepting enquiries only; online acceptance opens once our launch checks are complete.'],
+      ['Do you need the owner\u2019s permission?','Yes. We require written owner authorization or verified delegation and any other required site and privacy permissions. Owner authorization is separate from FAA clearance.'],
+      ['Can you measure volumes or elevations?','No. Chronicle does not provide surveying, mapping or measurement services.'],
       ['Where do you fly?','Collier County at the published prices; Lee County for a $50 travel charge; elsewhere, quoted.']
     ]))
   + band('', head('Working with us','') + faq([
@@ -1015,7 +1012,7 @@ var ENQ_ENDPOINT = "https://formsubmit.co/ajax/info@chronicleproperty.com";
 /* One canonical enquiry form (George, 30 Oct): when set, this page links to the Chronicle OS public form instead of
    showing its own. Empty = off: unchanged. Set only after the end-to-end test. */
 var OS_ENQUIRE_URL = "";
-var SERVICES = ["Chronicle Home Watch — help choosing a plan", "Chronicle Condo / Condo+", "Chronicle Residence / Residence+", "Chronicle Estate / Estate+", "One-time home watch visit", "One-off or additional property assistance", "Chronicle Aerial — real estate", "Chronicle Aerial — construction progress", "Chronicle Aerial — roofs and thermal", "Chronicle Aerial — communities and HOAs", "Chronicle Aerial — film, media or surveyors", "Something else"];
+var SERVICES = ["Chronicle Home Watch — help choosing a plan", "Chronicle Condo / Condo+", "Chronicle Residence / Residence+", "Chronicle Estate / Estate+", "One-time home watch visit", "One-off or additional property assistance", "Chronicle Aerial — real estate", "Chronicle Aerial — construction progress", "Chronicle Aerial — roofs and storm records", "Chronicle Aerial — communities and HOAs", "Chronicle Aerial — film and media", "Something else"];
 function mountForm(){
   var zone = document.getElementById("formzone");
   if (!zone || zone.getAttribute("data-built")) return;
