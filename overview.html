@@ -538,12 +538,12 @@ html,body{overflow-x:clip}
         <a href="#thermal">Roofs &amp; storm records</a><a href="#film">Film &amp; media</a></div>
       <div><h4>Company</h4>
         <a href="#pricing">Pricing</a><a href="#record">The record</a><a href="sample-portal.html" target="_blank" rel="noopener">Client portal</a><a href="#how-it-works">How we work</a><a href="#work">Work</a>
-        <a href="#safety">Safety &amp; standards</a><a href="#faq">Questions</a><a href="#about">About</a><a href="#legal">Important</a></div>
+        <a href="#safety">Safety &amp; standards</a><a href="#faq">Questions</a><a href="#about">About</a><a href="#legal">Important</a><a href="privacy.html">Privacy Notice</a></div>
       <div><h4>Chronicle Property Group LLC</h4>
         <p>Naples, Florida<br>Serving Collier County<br><a href="tel:+12393809403" style="color:#C9A96A">(239) 380-9403</a><br><a href="mailto:info@chronicleproperty.com" style="color:#C9A96A">info@chronicleproperty.com</a></p>
         <a href="#quote" style="margin-top:10px;color:#C9A96A;font-weight:600">Request a proposal →</a></div>
     </div>
-    <p class="fbot"><b>Chronicle Property Group LLC</b> trading as Chronicle Home Watch and Chronicle Aerial. A Chronicle is a visual record made from normal standing and walking positions. It is not a home inspection, a survey, an engineering or structural assessment, a mold or pest assessment, an appraisal, or a warranty. Chronicle is not a licensed home inspector, contractor, real estate broker or security agency, and does not repair, rent, guard or diagnose. Aerial imagery is not a land survey and is not a substitute for one. We do not guarantee that damage will not occur between visits.</p>
+    <p class="fbot"><b>Chronicle Home Watch</b> and <b>Chronicle Aerial</b> are services of <b>Chronicle Property Group LLC</b>. A Chronicle is a visual record made from normal standing and walking positions. It is not a home inspection, a survey, an engineering or structural assessment, a mold or pest assessment, an appraisal, or a warranty. Chronicle is not a licensed home inspector, contractor, real estate broker or security agency, and does not repair, rent, guard or diagnose. Aerial imagery is not a land survey and is not a substitute for one. We do not guarantee that damage will not occur between visits.</p>
   </div>
 </footer>
 
@@ -651,16 +651,18 @@ var AERIAL_MENU = {
     ["Lot and Land","10 edited aerial photographs for visual reference; no boundary or measurement services","Next business day","$195"]]},
   "construction": {title:"Construction progress", lead:"A visual record of the site, visit by visit, flown from the same path each time so one visit compares with the last. Each visit is quoted and accepted on its own.", rows:[
     ["Progress Visit","20 oblique photos, a 60 second flyover and a one page visual progress note","3 business days","$450 up to 10 acres; $650 for 10 to 40 acres"],
+    ["Monthly Progress Plan","One Progress Visit a month, flown from the same path each time; 6 month minimum","Not offered yet","$375 a month up to 10 acres; $550 for 10 to 40 acres"],
     ["Project Film","A 2 to 3 minute film from groundbreaking to completion","5 business days after the last visit","$1,200"]],
-    note:"Sites over 40 acres are quoted."},
+    note:"Sites over 40 acres are quoted. The Monthly Progress Plan is not offered yet; until it is, each visit is quoted on its own."},
   "thermal": {title:"Roofs, thermal and storm records", lead:"Roof photographs from every side, and a dated record after a storm. Thermal scans are coming later.", rows:[
     ["Roof Aerial Survey","Visual roof photos from all sides, close-ups of flagged areas and a short photo report","2 business days","$249"],
     ["Storm Record","After a named storm: roof and exterior aerial photos with the date and location, for the owner\u2019s insurance file","2 business days","$195; $149 for Chronicle Home Watch members"],
     ["Thermal Roof Scan","A thermal and visual flight with a report of apparent temperature patterns","Not offered yet","$495 up to 4,000 sq. ft. of roof; commercial and condo roofs from $950"]],
     note:"Roof photos are visual only. They are not a home inspection, a diagnosis or an insurance assessment. Thermal Roof Scan is not offered yet; when it is, it shows apparent surface-temperature patterns for follow-up by the right licensed professional."},
-  "communities": {title:"Communities and HOAs", lead:"Photography and video of the community for its own channels.", rows:[
-    ["Community Showcase","30 aerial photos of entrances, amenities, lakes and preserves, a 2 minute video, and a licence for the channels named in your quotation, such as the community\u2019s own website and newsletters","5 business days","$895"]],
-    note:"Residents keep their own rights in their homes and likeness. The licence covers the community\u2019s named channels only."},
+  "communities": {title:"Communities and HOAs", lead:"Photography and video of the community for its own channels. Condition records for boards are coming later.", rows:[
+    ["Community Showcase","30 aerial photos of entrances, amenities, lakes and preserves, a 2 minute video, and a licence for the channels named in your quotation, such as the community\u2019s own website and newsletters","5 business days","$895"],
+    ["Board Condition Record","Roofs, common areas, lakes and preserve edges photographed for visual reference, with condition notes for the board","Not offered yet","From $1,250 a visit; $995 a visit on a quarterly plan"]],
+    note:"Residents keep their own rights in their homes and likeness. The licence covers the community\u2019s named channels only. The Board Condition Record is not offered yet; when it is, it is a visual record, not an inspection, survey or engineering assessment."},
   "film": {title:"Film, media and surveyors", lead:"A pilot and drone for your production. Data capture for licensed surveyors is coming later.", rows:[
     ["Media Flight","A pilot and drone on set and raw 4K footage, with a 2 hour minimum","Footage the same day","$250 an hour; half day (4 hours) $850; full day (8 hours) $1,450"],
     ["Data Capture for Surveyors","A mapping flight to a Florida-licensed surveyor\u2019s plan, with the raw images and flight logs for the surveyor","Not offered yet","$650 up to 25 acres, then $12 an acre"]],
@@ -759,8 +761,8 @@ function aerialSteps(){
     ['Ask for a quote','Tell us the property or site and what you need. We reply within one business day.'],
     ['A written quotation','The package, the price and the delivery time, sent as a link you can open on any device.'],
     ['Accept online','Accept the quotation and agreement online and provide required property, access and imaging permissions. Any deposit is shown in the quotation. We verify operational clearances before flight.'],
-    ['Flight and delivery','Subject to required permissions, insurance, weather and airspace, we conduct the agreed flight and deliver through your private gallery.']
-  ]) + '<p class="pnote">We are currently accepting enquiries only. Online acceptance opens once our launch checks are complete.</p>';
+    ['Flight and delivery','Subject to required permissions, weather and airspace, we conduct the agreed flight and deliver through your private gallery.']
+  ]);
 }
 function aerialPrecise(){
   return '<div class="callout"><p>Flights are conducted under applicable FAA rules, including Part 107 and required authorizations. Weather or airspace restrictions may require no-charge rescheduling or cancellation under the agreement.</p>'
@@ -868,7 +870,7 @@ P.safety = function(){
 
 P.about = function(){
   return phead('About','Chronicle Property Group',
-      'A Florida limited liability company in Naples, trading as Chronicle Home Watch and Chronicle Aerial.')
+      'A Florida limited liability company in Naples, offering Chronicle Home Watch and Chronicle Aerial.')
   + band('', '<div><div><p class="eyebrow">Why it exists</p><h2 class="h2">Built by someone from the owner’s side.</h2>'
       + '<p class="lead">Chronicle was founded by George Cortbaoui after fourteen years on the owner’s side of major infrastructure projects — most recently as project manager on the Hamad Port project in Doha, and before that with Qatar’s Ministry of Transport and Communications, serving concurrently on the port’s technical directorate committee.</p>'
       + '<p class="lead" style="margin-top:12px">That work is about one thing: knowing, provably, what condition something is in and what has changed since you last looked. Applied to a house, that discipline is unusual in this industry — and it is the whole idea behind Chronicle.</p>'
@@ -901,7 +903,7 @@ P.faq = function(){
     ['Can you repair or diagnose systems?','Technical assessments, repairs and hazardous work require appropriately qualified providers and a separate scope.']
   ]))
   + band('band-gold', head('Chronicle Aerial','') + faq([
-      ['How do I book a flight?','Ask for a quote. We send a written quotation with the package, the price and the delivery time. We are currently accepting enquiries only; online acceptance opens once our launch checks are complete.'],
+      ['How do I book a flight?','Ask for a quote. We send a written quotation with the package, the price and the delivery time, and you accept it online.'],
       ['Do you need the owner\u2019s permission?','Yes. We require written owner authorization or verified delegation and any other required site and privacy permissions. Owner authorization is separate from FAA clearance.'],
       ['Can you measure volumes or elevations?','No. Chronicle does not provide surveying, mapping or measurement services.'],
       ['Where do you fly?','Collier County at the published prices; Lee County for a $50 travel charge; elsewhere, quoted.']
@@ -963,6 +965,7 @@ P.legal = function(){
       + '<p>The interval between visits is chosen by the owner. A longer interval increases the time a condition may go undiscovered.</p></div>')
   + band('band-gold', head('Your information','What we do with it')
       + '<div class="body" style="margin-top:18px"><p>The enquiry form uses FormSubmit to email your message to Chronicle. We use it to respond and prepare a proposal. We do not sell enquiry details or add you to a mailing list. Please do not include access codes or sensitive documents. Contact us about access or deletion requests.</p>'
+      + '<p>Our <a href="privacy.html">Privacy Notice</a> (version 1) explains what we collect for Chronicle Home Watch and Chronicle Aerial, who can see it, how long we keep it and how to ask for access, correction or deletion.</p>'
       + '<p>Property addresses, owner details, occupancy patterns and anything in a client’s record are confidential and are never disclosed to a caller, a neighbour or a vendor. Access codes are held in a separate secure system and never appear in any document.</p></div>');
 };
 
