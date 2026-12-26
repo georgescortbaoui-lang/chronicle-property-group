@@ -1035,7 +1035,7 @@ function mountForm(){
     + '<input type="checkbox" id="f-bot" tabindex="-1" autocomplete="off" style="display:none" aria-hidden="true">'
     + '<div id="enq-msg"></div>'
     + '<div class="btnrow" style="margin-top:0"><button class="btn solid" type="submit" id="enq-send">Send it</button>'
-    + '<span class="tiny" id="enq-note">We reply within one business day. Enquiries are emailed through FormSubmit; please do not include access codes.</span></div></form>';
+    + '<span class="tiny" id="enq-note">We reply within one business day. Enquiries are emailed through FormSubmit, an outside form service that keeps its own copy for 30 days. See our <a href="privacy.html" target="_blank" rel="noopener">Privacy Notice</a>. Please do not include access codes.</span></div></form>';
   document.getElementById("enq").addEventListener("submit", function(e){ e.preventDefault(); submitEnquiry(); });
 }
 function val(id){ var e = document.getElementById(id); return e ? e.value.trim() : ""; }
