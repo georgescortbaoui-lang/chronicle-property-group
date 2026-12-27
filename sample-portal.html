@@ -81,16 +81,16 @@ dialog{border:1px solid var(--line);border-radius:16px;background:var(--panel);c
 <body>
 <header class="top">
   <a class="brand" href="index.html"><img src="assets/chronicle-services-mark.svg" alt=""><span>CHRONICLE<small>PROPERTY GROUP</small></span></a>
-  <div class="who"><span>Sample Owner</span><b aria-hidden="true">SO</b><a class="back" href="index.html#property-record">‹ Back to the website</a></div>
+  <div class="who"><span>Sample Owner</span><b aria-hidden="true">SO</b><a class="back" href="why-chronicle.html#property-record">‹ Back to the website</a></div>
 </header>
-<div class="sample"><b>SAMPLE</b> · A fictional property, shown the way a client sees their own home in the Chronicle portal.</div>
+<div class="sample"><b>SAMPLE</b> · A fictional property illustrating how clients can view their own homes in the Chronicle portal.</div>
 <div class="shell">
   <nav class="side" aria-label="Portal">
     <a href="#home" data-tab="home"><span class="ico">⌂</span>Home</a>
     <a href="#chronicle" data-tab="chronicle"><span class="ico">◈</span>My Property</a>
     <a href="#visits" data-tab="visits"><span class="ico">▦</span>Visits &amp; Reports</a>
     <a href="#requests" data-tab="requests"><span class="ico">✉</span>Requests</a>
-    <p class="note">Plan &amp; invoices and Your Details are private to the owner and not shown in this sample.</p>
+    <p class="note">Plans, invoices, and personal details are private to the owner and are not shown in this sample.</p>
   </nav>
   <main id="view" tabindex="-1"></main>
 </div>
@@ -104,57 +104,57 @@ const REP = 'Daniel R.';
 const G='good',M='monitor',A='attention',NC='nc';
 const AREAS = [
   {title:'Arrival', rows:[
-    {label:'Entrance door locked, no signs of entry', v:[G,G,G,G,G,G]},
+    {label:'Entry door appeared locked; no obvious signs of forced entry', v:[G,G,G,G,G,G]},
     {label:'Packages, flyers or notices', v:[G,G,M,G,G,G], note:{2:'Two flyers and a courier slip brought inside'}},
     {label:'360°', pano:'entry'}]},
   {title:'Systems', rows:[
     {label:'Main water shut-off', v:[G,G,G,G,G,G]},
-    {label:'Electrical panel: no tripped breakers', v:[G,G,G,A,G,G], note:{3:'Kitchen GFCI breaker tripped; reset with the owner’s consent'}},
-    {label:'AC running, set to away (°F)', unit:'°F', r:[78,78,79,78,78,78], max:80}]},
+    {label:'Electrical panel exterior: visible indicator observations', v:[G,G,G,A,G,G], note:{3:'A tripped-breaker indicator was noted; owner notified for follow-up by a licensed electrician.'}},
+    {label:'Thermostat display (°F)', unit:'°F', r:[78,78,79,78,78,78], max:80}]},
   {title:'Living room', rows:[
     {label:'Temperature (°F)', unit:'°F', r:[77,78,79,78,77,77], max:82},
     {label:'Humidity (%)', unit:'%', r:[54,56,61,63,57,55], max:60},
-    {label:'Windows & sliding door closed and locked', v:[G,G,G,G,G,G]},
-    {label:'Ceiling, walls, floor: no stains', v:[G,G,G,G,G,G]},
+    {label:'Windows and sliding door appeared closed and secured', v:[G,G,G,G,G,G]},
+    {label:'Visible ceiling, wall, and floor surfaces: apparent staining', v:[G,G,G,G,G,G]},
     {label:'360°', pano:'living'}]},
   {title:'Dining room', rows:[
-    {label:'Ceiling, walls, floor: no stains', v:[G,G,G,G,G,G]},
-    {label:'Windows closed and locked', v:[G,G,G,G,G,G]},
+    {label:'Visible ceiling, wall, and floor surfaces: apparent staining', v:[G,G,G,G,G,G]},
+    {label:'Windows appeared closed and secured', v:[G,G,G,G,G,G]},
     {label:'360°', pano:'dining'}]},
   {title:'Kitchen', rows:[
-    {label:'Sink: runs and drains; cabinet below dry', v:[G,G,G,M,G,G], note:{3:'Damp base board under the sink; supply line tightened'}},
-    {label:'Fridge & freezer running', v:[G,G,G,G,G,G]},
+    {label:'Sink and accessible cabinet: visible moisture', v:[G,G,G,M,G,G], note:{3:'Damp baseboard under the sink; owner notified for follow-up by a licensed plumber.'}},
+    {label:'Refrigerator and freezer: visible power indicators', v:[G,G,G,G,G,G]},
     {label:'Humidity (%)', unit:'%', r:[55,57,60,64,58,56], max:60},
     {label:'360°', pano:'kitchen'}]},
   {title:'Primary bedroom', rows:[
-    {label:'Windows closed and locked', v:[G,G,G,G,G,G]},
-    {label:'AC vents: air cool, no drips or dark spots', v:[G,G,G,G,G,G]},
+    {label:'Windows appeared closed and secured', v:[G,G,G,G,G,G]},
+    {label:'Accessible AC vents: visible moisture or discoloration', v:[G,G,G,G,G,G]},
     {label:'360°', pano:'primary-bed'}]},
   {title:'Primary bathroom', rows:[
-    {label:'Toilet: flushes, refills, no leak at the base', v:[G,G,G,G,G,G]},
-    {label:'Shower run; drain trap kept full', v:[G,G,G,G,G,G]},
+    {label:'Toilet exterior and base: visible moisture', v:[G,G,G,G,G,G]},
+    {label:'Shower area: visible moisture or standing water', v:[G,G,G,G,G,G]},
     {label:'Humidity (%)', unit:'%', r:[58,59,62,61,57,56], max:65},
     {label:'360°', pano:'primary-bath'}]},
   {title:'Guest bedroom', rows:[
-    {label:'Windows closed and locked', v:[G,G,G,G,G,G]},
-    {label:'Ceiling, walls, floor: no stains', v:[G,G,G,G,G,G]},
+    {label:'Windows appeared closed and secured', v:[G,G,G,G,G,G]},
+    {label:'Visible ceiling, wall, and floor surfaces: apparent staining', v:[G,G,G,G,G,G]},
     {label:'360°', pano:'guest-bed'}]},
   {title:'Guest bathroom', rows:[
-    {label:'Toilet: flushes, refills, no leak at the base', v:[G,G,G,G,G,M], note:{5:'Slow refill; flapper to be replaced by the owner’s plumber'}},
-    {label:'Sink: runs and drains; cabinet below dry', v:[G,G,G,G,G,G]},
+    {label:'Toilet exterior and base: visible moisture', v:[G,G,G,G,G,M], note:{5:'Visible moisture near the toilet; owner notified for follow-up by a licensed plumber.'}},
+    {label:'Sink and accessible cabinet: visible moisture', v:[G,G,G,G,G,G]},
     {label:'360°', pano:'guest-bath'}]},
   {title:'Laundry', rows:[
-    {label:'Washer hoses: no drips or bulges', v:[G,G,G,G,G,G]},
-    {label:'Dryer vent connected', v:[G,G,G,G,G,G]},
+    {label:'Visible washer hoses: moisture or obvious bulges', v:[G,G,G,G,G,G]},
+    {label:'Visible dryer vent connection', v:[G,G,G,G,G,G]},
     {label:'360°', pano:'laundry'}]},
   {title:'Garage', rows:[
-    {label:'Garage door closed; no gaps or damage', v:[G,G,G,G,G,G]},
-    {label:'Water heater: no drips, pan dry', v:[G,G,G,G,M,G], note:{4:'Small drip at the valve; plumber visited Oct 22'}},
+    {label:'Garage door appeared closed; visible gaps or damage', v:[G,G,G,G,G,G]},
+    {label:'Water heater and accessible pan: visible moisture', v:[G,G,G,G,M,G], note:{4:'Small drip visible at the valve; owner notified. Plumber visited Oct. 22.'}},
     {label:'360°', pano:'garage'}]},
   {title:'Lanai', rows:[
-    {label:'Screens and enclosure intact', v:[G,G,G,G,G,G]},
-    {label:'Floor drain clear', v:[G,G,M,G,G,G], note:{2:'Leaves cleared from the drain'}},
-    {label:'Storm damage, loose items', v:[G,G,G,G,NC,G], note:{4:'Not checked: lanai closed by the condo association for painting'}},
+    {label:'Screens and enclosure: visible damage', v:[G,G,G,G,G,G]},
+    {label:'Floor drain: visible debris', v:[G,G,M,G,G,G], note:{2:'Leaves removed from around the drain during agreed light assistance.'}},
+    {label:'Visible storm-related damage or loose items', v:[G,G,G,G,NC,G], note:{4:'Not checked: lanai closed by the condo association for painting'}},
     {label:'360°', pano:'lanai'}]}
 ];
 
@@ -176,16 +176,16 @@ const EQUIP = [
   ['Irrigation controller','Side yard','Rain Bird ESP-TM2','',  '2018',G,false,false,'2026-11-01']
 ];
 const SHUTOFFS = [
-  ['Main water shut-off','Garage, left wall behind the water heater','Quarter turn clockwise (lever across the pipe). No tool needed.','2026-08-23'],
-  ['Electrical panel','Garage, right of the door to the house','Main breaker at the top. Never switch off without the office’s agreement.','2026-08-23'],
-  ['Water heater cold-water valve','Top of the water heater, cold side (blue)','Turn clockwise to close; switch the heater’s breaker off first.','2026-09-06'],
-  ['Irrigation shut-off','Side yard, next to the backflow preventer','Quarter turn; controller set to “off” during long absences.','2026-11-01']
+  ['Main water shut-off','Garage, left wall behind the water heater','Valve location recorded for reference; follow the owner’s agreed instructions.','2026-08-23'],
+  ['Electrical panel','Garage, right of the door to the house','Main breaker at the top. For reference only; refer electrical concerns to a licensed electrician.','2026-08-23'],
+  ['Water heater cold-water valve','Top of the water heater, cold side (blue)','Location recorded for reference; contact a qualified professional for operation or service.','2026-09-06'],
+  ['Irrigation shut-off','Side yard, next to the backflow preventer','Valve and controller locations recorded for reference.','2026-11-01']
 ];
 const SAFETY = [
   ['Smoke detectors','6 · bedrooms, hallway, living room','Look only: never press Test; note any chirp or warning light.'],
   ['Carbon monoxide detector','1 · garage entry hallway','Look only.'],
   ['Alarm panel','Entrance · monitored','Monitoring company on file with the office. Codes are never stored in the portal.'],
-  ['Fire extinguisher','Kitchen pantry · inspected 2026','Gauge in the green at the last visit.']
+  ['Fire extinguisher','Kitchen pantry · label dated 2026','Gauge needle appeared within the green band during the last visit. Not tested.']
 ];
 const DOCS = [
   ['AC warranty (Carrier, to 2029)','Added by Chronicle','2026-08-23',true],
@@ -197,13 +197,13 @@ const DOCS = [
 ];
 const VERSIONS = [['Version 3','2026-11-01','Irrigation controller and shut-off added.'],['Version 2','2026-10-04','Water heater label photo replaced with a clearer one; washer and dryer added.'],['Version 1','2026-08-23','First record: access, contacts, rooms, main shut-offs.']];
 const REQUESTS = [
-  {d:'2026-10-27',kind:'Question',q:'The water heater is marked Monitor. Should I replace it before the season?',a:{d:'2026-10-28',who:'Chronicle office',t:'It is 9 years old and was drip-free after the plumber’s visit on Oct 22. We keep it on Monitor and photograph the pan at every visit; we recommend getting a replacement quote within the year.'}},
-  {d:'2026-09-29',kind:'Assistance request',q:'Could someone be there for the pool company on Thursday morning?',a:{d:'2026-09-29',who:'Chronicle office',t:'Scheduled: your representative will let them in at 9:00 AM Thursday and lock up after. Charged at the published assistance tariff.'}}
+  {d:'2026-10-27',kind:'Question',q:'The water heater is marked Monitor. Should I replace it before the season?',a:{d:'2026-10-28',who:'Chronicle office',t:'The equipment label indicates a 2017 installation. We did not observe visible moisture after the plumber’s visit on Oct. 22. We’ll continue to document the accessible pan on scheduled visits. Please consult your licensed plumber about replacement or service.'}},
+  {d:'2026-09-29',kind:'Assistance request',q:'Could someone be there for the pool company on Thursday morning?',a:{d:'2026-09-29',who:'Chronicle office',t:'Scheduled: your representative will let them in at 9:00 AM Thursday and lock up after. Billed at the published assistance rate.'}}
 ];
 
 // ===== helpers =====
-const TXT={good:'Good',monitor:'Monitor',attention:'Needs attention',nc:'Not checked'};
-const SH={good:'Good',monitor:'Monitor',attention:'Attention',nc:'N/C'};
+const TXT={good:'No issue seen',monitor:'Monitor',attention:'Needs attention',nc:'Not checked'};
+const SH={good:'No issue seen',monitor:'Monitor',attention:'Attention',nc:'N/C'};
 const short=d=>new Date(d+'T12:00:00Z').toLocaleDateString('en-US',{month:'short',day:'numeric',timeZone:'UTC'});
 const long=d=>new Date(d+'T12:00:00Z').toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric',year:'numeric',timeZone:'UTC'});
 const mid=d=>new Date(d+'T12:00:00Z').toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric',timeZone:'UTC'});
@@ -222,23 +222,23 @@ V.home = () => { const i=5, c=counts(i);
       <p class="eyebrow">Welcome back</p><h1>Sample Residence</h1><p class="muted" style="margin:0">Naples, Florida · Chronicle Residence, every 14 days</p>
       <div class="tiles" style="grid-template-columns:1fr 1fr"><div class="tile"><span>Next walkthrough</span><b style="font-size:17px">${long(NEXT).replace(', 2026','')}</b></div><div class="tile"><span>Your lead representative</span><b style="font-size:17px">${REP}</b></div></div>
       <a class="btn" href="#chronicle">View my Property Chronicle →</a></div></section>
-    <section class="card"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><h2 style="margin:0">Latest report · ${mid(VISITS[i])}</h2><span class="chip ${c.attention?'attention':c.monitor?'monitor':'good'}">${c.attention?c.attention+' needs attention':c.monitor?'All good · '+c.monitor+' to watch':'All good'}</span></div>
-      <div class="tiles"><div class="tile"><b>${c.good}</b><span>Good</span></div><div class="tile"><b>${c.monitor}</b><span>Monitor</span></div><div class="tile"><b>${c.attention}</b><span>Needs attention</span></div><div class="tile"><b>11</b><span>Rooms with a 360°</span></div></div>
-      <div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn" href="#report-5">Open the report</a><a class="btn ghost" href="#timeline">Every visit side by side</a></div></section>
-    <div class="grid2"><section class="card"><h2>Your Property Chronicle</h2><p class="muted small" style="margin:0">${CHRONICLE.pct}% recorded · completed within your first 12 months (by ${mid(CHRONICLE.due)})</p><div class="progress"><span style="width:${CHRONICLE.pct}%"></span></div><p class="small muted">Rooms ${CHRONICLE.counts.rooms} · Equipment ${CHRONICLE.counts.equipment} · Shut-offs ${CHRONICLE.counts.shutoffs}</p><a class="btn ghost" href="#chronicle">Open</a></section>
+    <section class="card"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><h2 style="margin:0">Latest report · ${mid(VISITS[i])}</h2><span class="chip ${c.attention?'attention':c.monitor?'monitor':'good'}">${c.attention?c.attention+' needs attention':c.monitor?'No urgent concern seen · '+c.monitor+' to watch':'No obvious concern seen'}</span></div>
+      <div class="tiles"><div class="tile"><b>${c.good}</b><span>No issue seen</span></div><div class="tile"><b>${c.monitor}</b><span>Monitor</span></div><div class="tile"><b>${c.attention}</b><span>Needs attention</span></div><div class="tile"><b>11</b><span>Rooms with 360° photos</span></div></div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn" href="#report-5">Open the report</a><a class="btn ghost" href="#timeline">Compare visits</a></div></section>
+    <div class="grid2"><section class="card"><h2>Your Property Chronicle</h2><p class="muted small" style="margin:0">${CHRONICLE.pct}% recorded · sample target date ( ${mid(CHRONICLE.due)})</p><div class="progress"><span style="width:${CHRONICLE.pct}%"></span></div><p class="small muted">Rooms ${CHRONICLE.counts.rooms} · Equipment ${CHRONICLE.counts.equipment} · Shut-offs ${CHRONICLE.counts.shutoffs}</p><a class="btn ghost" href="#chronicle">Open</a></section>
     <section class="card"><h2>Requests</h2><ul class="list">${REQUESTS.map(r=>`<li><span><b>${r.kind}</b><br><span class="muted small">${short(r.d)} · answered</span></span><a class="btn ghost" href="#requests">View</a></li>`).join('')}</ul></section></div>`; };
 
 V.chronicle = () => `
   <p class="eyebrow">My Property</p><h1>Your Property Chronicle</h1>
-  <section class="card"><p style="margin:0">The record of your home, built up visit by visit. Each item shows the date it was recorded.</p>
+  <section class="card"><p style="margin:0">Your home's record, built over time with each visit. Each item shows the date it was recorded.</p>
     <div class="progress" aria-label="${CHRONICLE.pct}% recorded"><span style="width:${CHRONICLE.pct}%"></span></div>
-    <p class="small muted" style="margin:0">${CHRONICLE.pct}% recorded · started ${mid(CHRONICLE.started)} · completed by ${mid(CHRONICLE.due)}</p>
+    <p class="small muted" style="margin:0">${CHRONICLE.pct}% recorded · started ${mid(CHRONICLE.started)} · target completion ${mid(CHRONICLE.due)}</p>
     <div class="tiles"><div class="tile"><b>${CHRONICLE.counts.rooms}</b><span>Rooms</span></div><div class="tile"><b>${CHRONICLE.counts.equipment}</b><span>Equipment</span></div><div class="tile"><b>${CHRONICLE.counts.shutoffs}</b><span>Shut-offs</span></div><div class="tile"><b>${CHRONICLE.counts.documents}</b><span>Documents</span></div></div></section>
 
   <section class="card"><h2>Rooms</h2>${AREAS.filter(a=>a.rows.some(r=>r.pano)).map(a=>{const r=a.rows.find(x=>x.pano);return `<div class="room">${thumb(r.pano,5)}<div><h3>${a.title}</h3><p class="muted small" style="margin:0">${a.rows.filter(x=>!x.pano).map(x=>esc(x.label.replace(/ \(.*\)$/,''))).join(' · ')}</p></div></div>`;}).join('')}</section>
 
   <section class="card"><h2>Equipment</h2><p class="muted small" style="margin-top:-6px">Serial numbers are partly hidden <span class="lock">🔒</span> — the full number is kept on file and shown only to you.</p>
-    <div style="overflow-x:auto"><table class="eq"><thead><tr><th>Item</th><th class="hide-s">Room</th><th>Make &amp; model</th><th>Serial</th><th class="hide-s">Installed</th><th>Condition</th><th class="hide-s">Label</th><th class="hide-s">Manual · warranty</th><th class="hide-s">Recorded</th></tr></thead>
+    <div style="overflow-x:auto"><table class="eq"><thead><tr><th>Item</th><th class="hide-s">Room</th><th>Make &amp; model</th><th>Serial</th><th class="hide-s">Installed</th><th>Last observation</th><th class="hide-s">Label</th><th class="hide-s">Manual · warranty</th><th class="hide-s">Recorded</th></tr></thead>
     <tbody>${EQUIP.map(e=>`<tr><td><b style="font-weight:500">${esc(e[0])}</b></td><td class="hide-s muted">${esc(e[1])}</td><td>${esc(e[2])}</td><td class="ser">${e[3]?`<span class="mask">••••${e[3]}</span><span class="lock" title="Partly hidden">🔒</span>`:'<span class="dash">—</span>'}</td><td class="hide-s">${e[4]}</td><td><span class="chip ${e[5]}">${TXT[e[5]]}</span></td><td class="hide-s"><span class="label">photo</span></td><td class="hide-s">${e[6]?'<span class="tick">✓</span>':'<span class="dash">—</span>'} · ${e[7]?'<span class="tick">✓</span>':'<span class="dash">—</span>'}</td><td class="hide-s muted small">${short(e[8])}</td></tr>`).join('')}</tbody></table></div></section>
 
   <div class="grid2"><section class="card"><h2>Shut-offs &amp; controls</h2><ul class="list">${SHUTOFFS.map(s=>`<li style="align-items:flex-start"><span><b>${s[0]}</b><br><span class="muted small">${esc(s[1])}</span><br><span class="small">${esc(s[2])}</span></span><span class="muted small">${short(s[3])}</span></li>`).join('')}</ul></section>
@@ -246,22 +246,22 @@ V.chronicle = () => `
 
   <div class="grid2"><section class="card"><h2>Documents</h2><p class="muted small" style="margin-top:-6px">You and Chronicle can both add documents.</p><ul class="list">${DOCS.map(d=>`<li><span><b style="font-weight:500">${esc(d[0])}</b><br><span class="muted small">${esc(d[1])}${d[2]?' · '+short(d[2]):''}</span></span>${d[3]?'<span class="chip good">On file</span>':'<span class="chip gold">To add</span>'}</li>`).join('')}</ul></section>
   <section class="card"><h2>Version history</h2><p class="muted small" style="margin-top:-6px">A correction becomes a new version; earlier versions are kept.</p><ul class="list">${VERSIONS.map(v=>`<li style="align-items:flex-start"><span><b>${v[0]}</b> · <span class="muted small">${mid(v[1])}</span><br><span class="small">${esc(v[2])}</span></span></li>`).join('')}</ul></section></div>
-  <p class="foot">A Chronicle is a visual record from normal standing and walking positions. It is not a home inspection, survey or engineering assessment. Access codes are never stored in the portal.</p>`;
+  <p class="foot">Your Property Chronicle is a record of visible observations and reference details. It is not a licensed home inspection, survey, or engineering assessment. Access codes are never stored in the portal.</p>`;
 
 V.visits = () => `<p class="eyebrow">Visits &amp; Reports</p><h1>Your walkthroughs</h1>
-  <section class="card"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><span><b>Next walkthrough</b> · ${long(NEXT)}</span><a class="btn ghost" href="#timeline">Every visit side by side</a></div></section>
-  <section class="card"><h2>Reports</h2><ul class="list">${VISITS.map((d,i)=>({d,i})).reverse().map(({d,i})=>{const c=counts(i);return `<li><a href="#report-${i}"><b>${long(d)}</b><br><span class="muted small">Walkthrough · ${REP} · ${c.attention?c.attention+' needs attention':c.monitor?c.monitor+' to watch':'all good'}</span></a><a class="btn ghost" href="#report-${i}">Open</a></li>`;}).join('')}</ul></section>`;
+  <section class="card"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><span><b>Next walkthrough</b> · ${long(NEXT)}</span><a class="btn ghost" href="#timeline">Compare visits</a></div></section>
+  <section class="card"><h2>Reports</h2><ul class="list">${VISITS.map((d,i)=>({d,i})).reverse().map(({d,i})=>{const c=counts(i);return `<li><a href="#report-${i}"><b>${long(d)}</b><br><span class="muted small">Walkthrough · ${REP} · ${c.attention?c.attention+' needs attention':c.monitor?c.monitor+' to watch':'no obvious concern seen'}</span></a><a class="btn ghost" href="#report-${i}">Open</a></li>`;}).join('')}</ul></section>`;
 
 V.report = (i) => { const c=counts(i); const prev=i>0?i-1:null;
   const flagged=[];AREAS.forEach(a=>a.rows.forEach(r=>{ if(r.pano) return; const s=statusOf(r,i); if(s===A||s===M) flagged.push({a,r,s}); }));
   const panoOf=a=>{const p=a.rows.find(x=>x.pano);return p?p.pano:null;};
-  return `<p class="eyebrow"><a href="#visits" style="text-decoration:none">Visits &amp; Reports</a></p><h1>Walkthrough · ${mid(VISITS[i])}</h1>
+  return `<p class="eyebrow"><a href="#visits" style="text-decoration:none">Visits &amp; Reports</a></p><h1>Home Watch report · ${mid(VISITS[i])}</h1>
   <p class="muted" style="margin-top:0">${REP}, Chronicle representative · arrived ${TIMES[i][0]}, left ${TIMES[i][1]} · door locked on leaving</p>
-  <div class="tiles"><div class="tile"><b>${c.attention}</b><span>Needs attention</span></div><div class="tile"><b>${c.monitor}</b><span>Monitor</span></div><div class="tile"><b>${c.good}</b><span>Good</span></div><div class="tile"><b>${c.nc}</b><span>Not checked</span></div></div>
-  <section class="card"><h2>${flagged.length?'What needs your attention':'Nothing needs your attention'}</h2>${flagged.length?flagged.map(f=>`<div class="find"><div class="ph" style="background-image:url(assets/sample360/${panoOf(f.a)||'entry'}-t.jpg)"></div><div><span class="chip ${f.s}">${TXT[f.s]}</span> <b>${f.a.title} · ${esc(f.r.label)}</b><p class="small" style="margin:4px 0 0">${f.r.r?`${f.r.r[i]}${unitTxt(f.r)} (limit ${f.r.max}${unitTxt(f.r)})`:''}${f.r.note&&f.r.note[i]?esc(f.r.note[i]):''}</p></div></div>`).join(''):'<p class="muted" style="margin:0">Every check was as expected on this visit.</p>'}</section>
+  <div class="tiles"><div class="tile"><b>${c.attention}</b><span>Needs attention</span></div><div class="tile"><b>${c.monitor}</b><span>Monitor</span></div><div class="tile"><b>${c.good}</b><span>No issue seen</span></div><div class="tile"><b>${c.nc}</b><span>Not checked</span></div></div>
+  <section class="card"><h2>${flagged.length?'What needs your attention':'No obvious concerns noted'}</h2>${flagged.length?flagged.map(f=>`<div class="find"><div class="ph" style="background-image:url(assets/sample360/${panoOf(f.a)||'entry'}-t.jpg)"></div><div><span class="chip ${f.s}">${TXT[f.s]}</span> <b>${f.a.title} · ${esc(f.r.label)}</b><p class="small" style="margin:4px 0 0">${f.r.r?`${f.r.r[i]}${unitTxt(f.r)} (reference threshold ${f.r.max}${unitTxt(f.r)})`:''}${f.r.note&&f.r.note[i]?esc(f.r.note[i]):''}</p></div></div>`).join(''):'<p class="muted" style="margin:0">No obvious concerns were observed in the accessible areas covered on this visit.</p>'}</section>
   <section class="card"><h2>Room by room</h2>${AREAS.map(a=>{const p=panoOf(a);return `<div class="room">${p?thumb(p,i):'<span></span>'}<div><h3>${a.title}</h3><ul class="checks">${a.rows.filter(r=>!r.pano).map(r=>{const s=statusOf(r,i);return `<li><span>${esc(r.label)}</span><span class="chip ${s==='nc'?'gold':s}">${r.r?r.r[i]+unitTxt(r):SH[s]}</span></li>`;}).join('')}</ul></div></div>`;}).join('')}</section>
-  <div style="display:flex;gap:10px;flex-wrap:wrap">${prev!==null?`<a class="btn ghost" href="#report-${prev}">‹ ${short(VISITS[prev])}</a>`:''}<a class="btn ghost" href="#timeline">Every visit side by side</a>${i<5?`<a class="btn ghost" href="#report-${i+1}">${short(VISITS[i+1])} ›</a>`:''}</div>
-  <p class="foot">Home watch visit: a visual observation of the property at the time of the visit. It is not a home inspection and does not test systems or assess hidden conditions.</p>`; };
+  <div style="display:flex;gap:10px;flex-wrap:wrap">${prev!==null?`<a class="btn ghost" href="#report-${prev}">‹ ${short(VISITS[prev])}</a>`:''}<a class="btn ghost" href="#timeline">Compare visits</a>${i<5?`<a class="btn ghost" href="#report-${i+1}">${short(VISITS[i+1])} ›</a>`:''}</div>
+  <section class="card" style="margin-top:20px"><h2>Home Watch disclaimer</h2><p class="muted small" style="margin:0">This Home Watch visit is a limited visual observation service only. It is not a home inspection as defined by Florida Statute § 468.8311. Chronicle Property Group LLC and its personnel are not licensed home inspectors by the Florida Department of Business and Professional Regulation. This service does not constitute a professional evaluation of the structural, electrical, plumbing, HVAC, roof, or other systems of the property and should not be relied upon as a substitute for a licensed home inspection.</p></section>`; };
 
 // ----- timeline (every walkthrough a column) -----
 function changed(r,x,y){ if(r.pano) return false; if(r.r) return Math.abs(r.r[y]-r.r[x])>=5||((r.r[y]>r.max)!==(r.r[x]>r.max)); return r.v[y]!==r.v[x]; }
@@ -274,12 +274,12 @@ V.timeline = (pair) => { const cols=pair||VISITS.map((_,i)=>i); const [x,y]=pair
   const ch=[];AREAS.forEach(a=>a.rows.forEach(r=>{ if(r.pano||!changed(r,x,y)) return; ch.push(`<li><span><b>${a.title} · ${esc(r.label)}</b><br><span class="muted small">${r.r?`${r.r[x]} → ${r.r[y]}${unitTxt(r)}`:`${SH[r.v[x]]} → ${SH[r.v[y]]}`}${!r.r&&r.note&&r.note[y]?' – '+esc(r.note[y]):''}</span></span></li>`); }));
   const rooms=[];AREAS.forEach(a=>a.rows.forEach(r=>{if(r.pano)rooms.push(r.pano);}));
   return `<p class="eyebrow"><a href="#visits" style="text-decoration:none">Visits &amp; Reports</a></p><h1>Property timeline</h1>
-  <section class="card"><h2>${pair?`${mid(VISITS[x])} and ${mid(VISITS[y])}`:'Since the visit before'}</h2><ul class="list">${ch.join('')||`<li class="muted">No change between ${short(VISITS[x])} and ${short(VISITS[y])}.</li>`}</ul>
+  <section class="card"><h2>${pair?`${mid(VISITS[x])} and ${mid(VISITS[y])}`:'Changes since the previous visit'}</h2><ul class="list">${ch.join('')||`<li class="muted">No recorded change between ${short(VISITS[x])} and ${short(VISITS[y])}.</li>`}</ul>
     <div class="compare" style="margin-top:12px"><label>Compare<select id="ca">${VISITS.map((d,i)=>`<option value="${i}" ${i===(pair?x:0)?'selected':''}>${mid(d)}</option>`).join('')}</select></label><label>with<select id="cb">${VISITS.map((d,i)=>`<option value="${i}" ${i===(pair?y:5)?'selected':''}>${mid(d)}</option>`).join('')}</select></label><button class="btn" id="side">Side by side</button>${pair?'<a class="btn ghost" href="#timeline">Show every visit</a>':''}</div></section>
   ${pair?`<section class="card"><h2>360° side by side</h2><p class="muted small" style="margin-top:-6px">Drag either view: both turn together, so the same corner is compared.</p>${rooms.map(r=>`<h3 class="muted small" style="margin:14px 0 6px;font-weight:500">${NAMES[r]}</h3><div class="pair"><div class="view360" data-room="${r}" data-i="${x}"><span class="lab">${short(VISITS[x])}</span></div><div class="view360" data-room="${r}" data-i="${y}"><span class="lab">${short(VISITS[y])}</span></div></div>`).join('')}</section>`:''}
-  <div class="gridwrap"><table class="tl"><thead><tr><th scope="col">Check</th>${cols.map(i=>`<th scope="col"><a href="#report-${i}">${short(VISITS[i])}</a><small>Walkthrough</small></th>`).join('')}</tr></thead>${AREAS.map(a=>`<tbody><tr class="area"><th scope="rowgroup" colspan="${cols.length+1}">${a.title}</th></tr>${a.rows.map(r=>`<tr><th scope="row">${esc(r.label)}</th>${cols.map((_,k)=>tlCell(r,cols,k)).join('')}</tr>`).join('')}</tbody>`).join('')}</table></div>
-  <div class="legend"><span><i style="background:#3FA371"></i>Good</span><span><i style="background:#D9A441"></i>Monitor</span><span><i style="background:#D9573F"></i>Needs attention</span><span><i style="box-shadow:inset 0 0 0 2px #C9A96A"></i>Changed since the visit before</span><span>N/C: not checked · tap a date for that visit’s report</span></div>
-  <section class="card"><h2>Readings over time</h2><div class="graphs">${AREAS.flatMap(a=>a.rows.filter(r=>r.r).map(r=>`<figure><figcaption>${a.title} · ${esc(r.label)}</figcaption>${spark(r.r,r.max,r.unit)}<p class="muted small" style="margin:4px 0 0">${short(VISITS[0])} → ${short(VISITS[5])} · dashed line: limit ${r.max}${unitTxt(r)}</p></figure>`)).join('')}</div></section>`; };
+  <div class="gridwrap"><table class="tl"><thead><tr><th scope="col">Observation</th>${cols.map(i=>`<th scope="col"><a href="#report-${i}">${short(VISITS[i])}</a><small>Walkthrough</small></th>`).join('')}</tr></thead>${AREAS.map(a=>`<tbody><tr class="area"><th scope="rowgroup" colspan="${cols.length+1}">${a.title}</th></tr>${a.rows.map(r=>`<tr><th scope="row">${esc(r.label)}</th>${cols.map((_,k)=>tlCell(r,cols,k)).join('')}</tr>`).join('')}</tbody>`).join('')}</table></div>
+  <div class="legend"><span><i style="background:#3FA371"></i>No issue seen</span><span><i style="background:#D9A441"></i>Monitor</span><span><i style="background:#D9573F"></i>Needs attention</span><span><i style="box-shadow:inset 0 0 0 2px #C9A96A"></i>Changed since the previous visit</span><span>N/C: not checked · tap a date for that visit’s report</span></div>
+  <section class="card"><h2>Readings over time</h2><div class="graphs">${AREAS.flatMap(a=>a.rows.filter(r=>r.r).map(r=>`<figure><figcaption>${a.title} · ${esc(r.label)}</figcaption>${spark(r.r,r.max,r.unit)}<p class="muted small" style="margin:4px 0 0">${short(VISITS[0])} → ${short(VISITS[5])} · dashed line: reference threshold ${r.max}${unitTxt(r)}</p></figure>`)).join('')}</div></section>`; };
 function spark(vals,max,unit){ const W=300,H=96,lo=Math.min(...vals,max)-3,hi=Math.max(...vals,max)+3,n=vals.length-1;
   const X=i=>22+i/n*(W-44),Y=v=>H-16-(v-lo)/(hi-lo)*(H-32);
   return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${vals.join(', ')} ${unit}"><line class="lim" x1="12" x2="${W-12}" y1="${Y(max)}" y2="${Y(max)}"/><polyline class="ln" fill="none" points="${vals.map((v,i)=>X(i)+','+Y(v)).join(' ')}"/>${vals.map((v,i)=>`<circle class="dot${v>max?' f':''}" cx="${X(i)}" cy="${Y(v)}" r="4"/><text x="${X(i)}" y="${Y(v)-8}" text-anchor="middle">${v}</text>`).join('')}</svg>`; }

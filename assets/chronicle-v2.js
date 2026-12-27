@@ -25,21 +25,21 @@
   cards.forEach(card=>{const p=C.plans.find(t=>t.family===card.dataset.family&&t.variant===card.querySelector('select').value);if(!p)return;const v=(frequency==='weekly'?p.weekly_cents:p.every_14_days_cents)/100;
   card.querySelector('[data-price]').textContent=money(v);card.querySelector('[data-plan-frequency]').textContent=frequency==='weekly'?'One visit every week':'One visit every 14 days';
   card.querySelector('[data-plan-enquire]').href=quote('Home Watch',p.name+'; '+p.scope_guide+'; '+(frequency==='weekly'?'weekly':'every 14 days')+'; '+(p.starting_price?'from ':'')+money(v)+'/month, subject to agreed scope. Catalogue '+C.version+'.');});
-  $('#frequency-note').textContent=frequency==='weekly'?'Approximately 52 scheduled visits a year. Fifth weekly visits are included.':'Approximately 26 scheduled visits a year, on a rolling 14-day schedule.';
+  $('#frequency-note').textContent=frequency==='weekly'?'Approximately 52 scheduled visits per year, including months with five scheduled weekly visits.':'Approximately 26 scheduled visits per year, every 14 days.';
   buttons.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.frequency===frequency)));
  }
  buttons.forEach(b=>b.addEventListener('click',()=>{frequency=b.dataset.frequency;updatePlans();}));$$('.plan-size').forEach(x=>x.addEventListener('change',updatePlans));updatePlans();
  }
  // Assistance: same adopted rates and increments, including accepted timing modifiers.
  const tasks={
- access:{label:'Vendor access / attendance',kind:'ordinary',minutes:30,note:'One representative, ordinary access and attendance, with a standard record.'},
- arrival:{label:'Arrival / departure preparation',kind:'ordinary',minutes:60,note:'Agreed readiness or departure checklist. Purchases and specialist work are separate.'},
- shopping:{label:'Shopping & stocking',kind:'ordinary',minutes:90,note:'The clock includes shopping, travel between stops and stocking. Goods are additional at approved receipt cost.'},
- mail:{label:'Mail / light household task',kind:'ordinary',minutes:30,note:'Dedicated attendance, or approved ordinary extra time during an existing scheduled visit.'},
- storm:{label:'Pre- / post-storm observations',kind:'ordinary',minutes:60,note:'Agreed light tasks or ground-level observations, subject to capacity and safe access.'},
- practical:{label:'Defined practical setup',kind:'practical',minutes:60,note:'One representative for a pre-scoped practical task. Licensed or hazardous work is separate.'},
- crew:{label:'Two-person ordinary crew',kind:'crew',minutes:60,note:'Two representatives, one crew rate. Skilled or specialist work requires a separate scope.'},
- remote:{label:'Remote coordination',kind:'remote',minutes:30,note:'No attendance fee; $60/hour, billed in 15-minute units. Ordinary report questions remain included.'}
+ access:{label:'Vendor access / attendance',kind:'ordinary',minutes:30,note:'One representative for standard access and assistance, with a visit record.'},
+ arrival:{label:'Arrival / departure preparation',kind:'ordinary',minutes:60,note:'Agreed arrival or departure checklist. Purchases and specialist work cost extra.'},
+ shopping:{label:'Shopping & stocking',kind:'ordinary',minutes:90,note:'Billable time includes shopping, travel between stops, and stocking. Purchases are billed separately at the approved receipt cost.'},
+ mail:{label:'Mail / light household task',kind:'ordinary',minutes:30,note:'A separate visit or approved additional standard assistance during a scheduled visit.'},
+ storm:{label:'Pre- / post-storm observations',kind:'ordinary',minutes:60,note:'Agreed light tasks or ground-level observations, subject to availability and safe access.'},
+ practical:{label:'Prearranged practical setup',kind:'practical',minutes:60,note:'One representative for a practical task agreed on in advance. Licensed or hazardous work is separate.'},
+ crew:{label:'Two-person standard crew',kind:'crew',minutes:60,note:'Two representatives at a single crew rate. Specialized work requires a separate scope.'},
+ remote:{label:'Remote coordination',kind:'remote',minutes:30,note:'No in-person attendance fee. Remote coordination is $60 per hour, billed in 15-minute increments. Standard report questions remain included.'}
  };
  const taskSel=$('#task');
  if(taskSel&&C){
@@ -48,9 +48,9 @@
   function update(){const task=tasks[taskSel.value];const minutes=Number(duration.value),when=timing.value;const r=calc(task.kind,minutes,when);note.textContent=task.note;
    const rows=[[task.kind==='remote'?'First 15 minutes':task.kind==='crew'?'Crew attendance & first 60 minutes':'Attendance & first 30 minutes',money(r.base)]];
    if(r.extra)rows.push(['Additional '+r.blocks*r.inc+' minutes',money(r.extra)]);
-   if(r.fee)rows.push([when==='urgent'?'Accepted same-day dispatch':'After-hours adjustment (50%)',money(r.fee)]);
+   if(r.fee)rows.push([when==='urgent'?'Accepted same-day fee':'After-hours adjustment (50%)',money(r.fee)]);
    breakdown.replaceChildren(...rows.map(([label,value])=>{const d=document.createElement('div'),s=document.createElement('span'),b=document.createElement('strong');s.textContent=label;b.textContent=value;d.append(s,b);return d;}));
-   total.textContent=money(r.total);link.href=quote('Property Assistance',task.label+'; '+minutes+' minutes; '+(task.kind==='remote'?'remote':timing.selectedOptions[0].textContent)+'; indicative estimate '+money(r.total)+'. Catalogue '+C.version+'.');
+   total.textContent=money(r.total);link.href=quote('Property Assistance',task.label+'; '+minutes+' minutes; '+(task.kind==='remote'?'remote':timing.selectedOptions[0].textContent)+'; estimated total '+money(r.total)+'. Catalogue '+C.version+'.');
   }
   function setTask(k){taskSel.value=k;const task=tasks[k];const durations=task.kind==='remote'?[15,30,45,60,90,120]:task.kind==='crew'?[60,90,120,180]:[30,45,60,90,120,180];duration.replaceChildren(...durations.map(n=>new Option(n+' minutes',n)));duration.value=task.minutes;$('#timing-field').hidden=task.kind==='remote';if(task.kind==='remote')timing.value='normal';$$('[data-task]').forEach(b=>{const selected=b.dataset.task===k;b.classList.toggle('selected',selected);b.setAttribute('aria-pressed',String(selected));});update();}
   taskSel.addEventListener('change',()=>setTask(taskSel.value));duration.addEventListener('change',update);timing.addEventListener('change',update);$$('[data-task]').forEach(b=>b.addEventListener('click',()=>{setTask(b.dataset.task);if(innerWidth<=900)$('#estimate').scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});}));setTask('access');
@@ -70,7 +70,7 @@
  form.addEventListener('submit',async e=>{e.preventDefault();if(button.disabled)return;const fd=new FormData(form);if(fd.get('website'))return;
  if(!production){status.textContent='Preview validation successful. No message was sent.';return;}
  button.disabled=true;button.textContent='Sending…';status.textContent='';
- const payload={_subject:'Website enquiry — '+fd.get('interest')+' — '+fd.get('name'),_replyto:fd.get('email'),_template:'table',_captcha:'false',_honey:'',Name:fd.get('name'),Email:fd.get('email'),Phone:fd.get('phone')||'—','Property area':fd.get('location'),'Interested in':fd.get('interest'),Message:fd.get('details')||'—','Care catalogue version':C?.version||'2026-10-29-progressive-v1'};
+ const payload={_subject:'Website inquiry — '+fd.get('interest')+' — '+fd.get('name'),_replyto:fd.get('email'),_template:'table',_captcha:'false',_honey:'',Name:fd.get('name'),Email:fd.get('email'),Phone:fd.get('phone')||'—','Property area':fd.get('location'),'Interested in':fd.get('interest'),Message:fd.get('details')||'—','Care catalogue version':C?.version||'2026-10-29-progressive-v1'};
  try{const res=await fetch('https://formsubmit.co/ajax/info@chronicleproperty.com',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(payload)});const result=await res.json();if(!res.ok||String(result.success)!=='true')throw Error('Submission failed');status.textContent='Thank you. Your inquiry was accepted by our email service. We’ll be in touch.';form.reset();}
  catch{status.textContent='We could not send the inquiry. Your details remain here. Please email info@chronicleproperty.com or call (239) 380-9403.';}
  finally{button.disabled=false;button.textContent='Request a Quote →';}

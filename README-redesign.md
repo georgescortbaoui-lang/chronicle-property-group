@@ -1,3 +1,11 @@
 # Chronicle 2.0 public website redesign
 
 Preview branch, based on 68dacbea9d592a138832c203179bd23ad7a8b51c. No changes to Chronicle OS or commercial agreements. The public care catalogue is unchanged, as are Aerial package prices and add-ons. Services not yet offered remain marked. Legacy overview hashes redirect to consolidated pages. Existing sample portal, privacy notice, business cards and Spaces proposal assets retained. The contact form sends through the existing FormSubmit endpoint on the production hostname only; previews simulate a successful validation without sending. Test delivery on production following approval. Current insurance figures and export capability are not claimed pending verification. No client work or unapproved property imagery is represented as completed work. Photos shown are illustrative or already published assets.
+
+## Home Watch wording and disclosure (December 27, 2026)
+
+Chronicle provides professional Home Watch services: scheduled visual visits to vacant or seasonal properties to look for obvious signs of water intrusion, HVAC problems, pest activity, security concerns, and storm-related damage. We document visible conditions with photos and report our observations to the owner.
+
+The following standard disclosure is included on the public Home Watch and service terms pages and in each fictional sample visit report. Use the same language in new Home Watch agreements, quote/acceptance flows, and all customer-facing report formats (portal, printable/PDF, and email delivery where applicable). Chronicle OS templates and previously accepted agreements are not changed by this preview branch. Have Florida counsel review before adopting the contract language; actual field procedures must remain within the stated scope.
+
+This Home Watch visit is a limited visual observation service only. It is not a home inspection as defined by Florida Statute § 468.8311. Chronicle Property Group LLC and its personnel are not licensed home inspectors by the Florida Department of Business and Professional Regulation. This service does not constitute a professional evaluation of the structural, electrical, plumbing, HVAC, roof, or other systems of the property and should not be relied upon as a substitute for a licensed home inspection.
